@@ -18,6 +18,16 @@ This portfolio serves as my online CV and project showcase. It features:
 
 ---
 
+## 🌐 Live Products (Glad To Build, 2026 — present)
+
+Built and shipped on the custom domain gladtobuild.tech. Source repos are private; walkthroughs on request.
+
+- **Content Factory Floor** ([floor.gladtobuild.tech](https://floor.gladtobuild.tech/)) — 3D (Three.js) control room for an AI-agent-driven Instagram content pipeline. Vercel serverless API with separate operator and automation keys (the agent can push, only the human can approve), private Cloudflare R2 media behind an authenticated route, CSP headers.
+- **TrendSync Studio** ([studio.gladtobuild.tech](https://studio.gladtobuild.tech/)) — React 19 + Vite team workspace on Supabase: invite-only Auth, PostgreSQL with Row Level Security on every table, admin / social / editor roles, storage, audit logs, editor job board linked to the factory.
+- **Glad To Build Hub** ([gladtobuild.tech](https://gladtobuild.tech/)) — single sign-on hub (Vite + Supabase Auth) that opens each venture on its own subdomain based on the member's role.
+
+---
+
 ## 🚀 Course Projects
 
 ### HTML & CSS Projects
@@ -140,9 +150,10 @@ A console application demonstrating ORM database modeling.
 
 ## 🛠 Technologies Used
 
-- **Languages:** HTML5, CSS3, JavaScript (ES6+), C# 12, SQL
+- **Languages:** HTML5, CSS3, JavaScript (ES6+), C# 12, SQL, PL/pgSQL
 - **Frameworks:** React.js, Node.js, Express.js, Bootstrap 4.5.2, ASP.NET Core (MVC & Razor Pages), Entity Framework Core
-- **Databases:** SQLite, MySQL, MongoDB
+- **Databases:** PostgreSQL (Supabase, Row Level Security), SQLite, MySQL, MongoDB
+- **Cloud & AI:** Vercel serverless functions, Supabase Auth/Storage, Cloudflare R2 (S3 API), custom domains & DNS, AI agent orchestration, Claude API / Claude Code, Three.js
 - **Typography:** Google Fonts — Syne, DM Mono, Inter, Outfit
 - **Tools:** VS Code, Visual Studio 2022, Git / GitHub, Chrome DevTools, GitHub Pages, postman
 

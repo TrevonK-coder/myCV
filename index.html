@@ -110,7 +110,8 @@
   }
 
   .hero-tag {
-    display: inline-flex;
+    display: flex;
+    width: fit-content;
     align-items: center;
     gap: 8px;
     font-size: 11px;
@@ -637,6 +638,7 @@
 <nav>
   <div class="nav-logo">TKK</div>
   <ul class="nav-links">
+    <li><a href="#live">Live Work</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#projects">Projects</a></li>
     <li><a href="#experience">Experience</a></li>
@@ -649,35 +651,105 @@
   <div style="position:relative; z-index:1;">
     <div class="status">
       <div class="status-dot"></div>
-      Open to Junior Developer Roles · Toronto, ON
+      Open to Full-Stack &amp; Web Developer Roles · Toronto, ON · Remote OK
     </div>
-    <div class="hero-tag">Full-Stack Developer</div>
+    <div class="hero-tag">Full-Stack Developer · Supabase · Vercel · AI Automation</div>
     <h1>
       Trevon<br>
       <span class="outline">Kiprop</span><br>
       <span>Korir</span>
     </h1>
     <p class="hero-desc">
-      Software & Web Development candidate building dynamic, full-stack applications with React, Node.js, and SQL. Focused on clean architecture, RESTful APIs, and responsive experiences.
+      Full-stack developer shipping live products on my own domain: a 3D operations floor, a React + Supabase team studio, and a single sign-in hub. I build secure Postgres backends with Row Level Security, serverless APIs on Vercel, and AI-agent automation pipelines that keep a human in the approval loop.
     </p>
     <div class="hero-ctas">
-      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#live" class="btn btn-primary">See Live Products</a>
       <a href="#contact" class="btn btn-ghost">Get In Touch</a>
     </div>
   </div>
 
   <div class="hero-stats">
     <div class="stat-card">
-      <div class="stat-num">15+</div>
-      <div class="stat-label">Projects Built</div>
+      <div class="stat-num">3</div>
+      <div class="stat-label">Live Products</div>
     </div>
     <div class="stat-card">
-      <div class="stat-num">12+</div>
+      <div class="stat-num">100+</div>
+      <div class="stat-label">Commits Shipped</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">20+</div>
       <div class="stat-label">Technologies</div>
     </div>
-    <div class="stat-card">
-      <div class="stat-num">2026</div>
-      <div class="stat-label">Graduating</div>
+  </div>
+</section>
+
+<!-- LIVE PRODUCTS -->
+<section id="live">
+  <div class="section-wrap">
+    <div class="section-label">01 <span>— Live Products · Glad To Build</span></div>
+    <div class="projects-grid">
+
+      <div class="project-card featured reveal">
+        <div>
+          <div class="project-num">A</div>
+          <div class="project-title">Content Factory Floor</div>
+          <p class="project-desc">An interactive 3D control room for a multi-page Instagram content pipeline. An AI manager agent pushes ideas, drafts and media through a keyed serverless API; I review and approve each post on the floor before anything publishes. Separate keys for the human operator and the automation (the agent can push, only the operator can approve), private Cloudflare R2 media served through an authenticated route, Content Security Policy headers, and a live feed with a safe public fallback.</p>
+          <div class="project-stack">
+            <span class="stack-badge">Three.js</span>
+            <span class="stack-badge">Vercel Serverless</span>
+            <span class="stack-badge">Node.js</span>
+            <span class="stack-badge">Cloudflare R2 (S3 API)</span>
+            <span class="stack-badge">Vercel Blob</span>
+            <span class="stack-badge">AI Agents</span>
+          </div>
+          <div style="margin-top:24px;">
+            <a href="https://floor.gladtobuild.tech/" target="_blank" class="btn btn-primary" style="padding:10px 20px;">Visit (access by key)</a>
+          </div>
+        </div>
+        <div class="project-visual">
+          <pre class="code-preview"><span class="cm">// api/decisions.js: the agent can push,</span>
+<span class="cm">// only the human operator can approve</span>
+<span class="kw">const</span> role = <span class="fn">who</span>(req);
+<span class="kw">if</span> (!role) <span class="kw">return</span> <span class="fn">send</span>(res, <span class="str">401</span>, ...);
+<span class="kw">if</span> (role !== <span class="str">'trev'</span>)
+  <span class="kw">return</span> <span class="fn">send</span>(res, <span class="str">403</span>, {
+    error: <span class="str">'only the floor key can decide'</span> });</pre>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-num">B</div>
+        <div class="project-title">TrendSync Studio</div>
+        <p class="project-desc">A team workspace for editors and artists: trend planning, a Kanban task board, a media vault and a gig board where editors claim paid edit jobs. Invite-only Supabase Auth, Row Level Security on every table with admin / social / editor roles, audit logs, and a job board linked to the Content Factory so each editor sees only their own reels.</p>
+        <div class="project-stack">
+          <span class="stack-badge">React 19</span>
+          <span class="stack-badge">Vite</span>
+          <span class="stack-badge">Supabase Auth</span>
+          <span class="stack-badge">PostgreSQL + RLS</span>
+          <span class="stack-badge">Supabase Storage</span>
+        </div>
+        <div style="margin-top:20px;">
+          <a href="https://studio.gladtobuild.tech/" target="_blank" style="font-size:11px;color:var(--accent);text-decoration:none;letter-spacing:0.08em;text-transform:uppercase;">&#8599; Visit (invite only)</a>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-num">C</div>
+        <div class="project-title">Glad To Build Hub</div>
+        <p class="project-desc">One sign-in for every Glad To Build venture. Members sign in once with Supabase Auth and get a bubble per product; access to each is decided by their role in the database, and the session is handed to sub-sites on their own subdomains. Deployed on Vercel with a custom domain and DNS I set up.</p>
+        <div class="project-stack">
+          <span class="stack-badge">Vite</span>
+          <span class="stack-badge">JavaScript</span>
+          <span class="stack-badge">Supabase Auth</span>
+          <span class="stack-badge">Single Sign-On</span>
+          <span class="stack-badge">Custom Domains</span>
+        </div>
+        <div style="margin-top:20px;">
+          <a href="https://gladtobuild.tech/" target="_blank" style="font-size:11px;color:var(--accent);text-decoration:none;letter-spacing:0.08em;text-transform:uppercase;">&#8599; Visit gladtobuild.tech</a>
+        </div>
+      </div>
+
     </div>
   </div>
 </section>
@@ -695,6 +767,7 @@
           <span class="tag">HTML5</span>
           <span class="tag">CSS3</span>
           <span class="tag">SQL</span>
+          <span class="tag">PL/pgSQL</span>
         </div>
       </div>
       <div class="skill-group">
@@ -702,7 +775,9 @@
         <div class="skill-tags">
           <span class="tag">ASP.NET Core (MVC / Razor)</span>
           <span class="tag">EF Core (Entity Framework)</span>
-          <span class="tag">React.js</span>
+          <span class="tag">React 19</span>
+          <span class="tag">Vite</span>
+          <span class="tag">Three.js (3D / WebGL)</span>
           <span class="tag">Node.js</span>
           <span class="tag">Express.js</span>
         </div>
@@ -710,15 +785,48 @@
       <div class="skill-group">
         <div class="skill-group-title">Databases</div>
         <div class="skill-tags">
+          <span class="tag">PostgreSQL (Supabase)</span>
+          <span class="tag">Row Level Security</span>
           <span class="tag">SQLite</span>
           <span class="tag">MySQL</span>
           <span class="tag">MongoDB</span>
         </div>
       </div>
       <div class="skill-group">
+        <div class="skill-group-title">Cloud & Deployment</div>
+        <div class="skill-tags">
+          <span class="tag">Vercel (Serverless Functions)</span>
+          <span class="tag">Supabase (Auth, Storage)</span>
+          <span class="tag">Cloudflare R2 / S3 API</span>
+          <span class="tag">Custom Domains & DNS</span>
+          <span class="tag">Environment Secrets</span>
+          <span class="tag">GitHub Pages & Actions</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">AI & Automation</div>
+        <div class="skill-tags">
+          <span class="tag">AI Agent Orchestration</span>
+          <span class="tag">Claude API / Claude Code</span>
+          <span class="tag">Human-in-the-Loop Approvals</span>
+          <span class="tag">Webhook / Push APIs</span>
+          <span class="tag">Generative Media (Higgsfield)</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Security</div>
+        <div class="skill-tags">
+          <span class="tag">Role-Based Access</span>
+          <span class="tag">Invite-Only Sign-Up</span>
+          <span class="tag">Content Security Policy</span>
+          <span class="tag">Key Separation & Rotation</span>
+          <span class="tag">Private Media Delivery</span>
+        </div>
+      </div>
+      <div class="skill-group">
         <div class="skill-group-title">Tools & Concepts</div>
         <div class="skill-tags">
-          <span class="tag">Git & GitHub</span>
+          <span class="tag">Git & GitHub (PR workflow)</span>
           <span class="tag">REST APIs</span>
           <span class="tag">MVC</span>
           <span class="tag">Agile</span>
@@ -734,7 +842,7 @@
 <!-- PROJECTS -->
 <section id="projects">
   <div class="section-wrap">
-    <div class="section-label">03 <span>— Projects</span></div>
+    <div class="section-label">03 <span>— Course &amp; Earlier Projects</span></div>
 
     <div class="projects-grid">
       <!-- FEATURED PROJECT: BOOTSTRAP 4 -->
@@ -901,6 +1009,12 @@
     <div class="section-label">04 <span>— Experience & Education</span></div>
     <div class="timeline reveal">
       <div class="timeline-item">
+        <div class="timeline-year">2026 — Present</div>
+        <div class="timeline-role">Founder &amp; Full-Stack Developer</div>
+        <div class="timeline-company">Glad To Build · Toronto, ON / Kenya · gladtobuild.tech</div>
+        <p class="timeline-desc">Designed, built and shipped three connected products on one custom domain: a 3D content operations floor, the TrendSync team studio and a single sign-on hub. Wrote the Supabase schema, RLS policies and invite flow; built serverless APIs on Vercel; moved media to private Cloudflare R2 storage; and wired an AI agent into a publishing pipeline where nothing goes out without human approval. Work in feature branches and pull requests, pairing with AI coding agents (Claude Code) to move fast and review every change.</p>
+      </div>
+      <div class="timeline-item">
         <div class="timeline-year">June 2025 — June 2026 · Accelerated</div>
         <div class="timeline-role">Diploma in Software & Web Development</div>
         <div class="timeline-company">One-Year Accelerated Program · Expected June 2026</div>
@@ -934,7 +1048,7 @@
     <div class="section-label" style="justify-content: center;">05 <span>— Let's Connect</span></div>
     <div class="contact-wrapper reveal">
       <h2>Available for<br><span style="color:var(--accent)">Opportunities</span></h2>
-      <p style="color:var(--muted); margin-top:16px; font-size:13px;">Open to junior developer roles, internships, and collaborative projects. Based in Toronto, ON — happy to work remotely or on-site.</p>
+      <p style="color:var(--muted); margin-top:16px; font-size:13px;">Open to full-stack, web and automation developer roles, contract work and collaborative projects. Based in Toronto, ON — happy to work remotely or on-site.</p>
       <div class="contact-links">
         <a href="mailto:trevonkip@gmail.com" class="contact-link">
           <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
@@ -952,7 +1066,7 @@
 
 <footer>
   <span>© 2026 Trevon Kiprop Korir</span>
-  <span style="color:var(--border)">// Built with HTML · CSS · JS</span>
+  <span style="color:var(--border)">// Built with HTML · CSS · JS · Deployed on GitHub Pages</span>
 </footer>
 
 <script>
